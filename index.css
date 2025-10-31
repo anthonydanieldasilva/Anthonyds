@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Changa:wght@200..800&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.cdnfonts.com/css/canter');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
+}
+
+section,
+.content {
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.images {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: var(--index);
+    will-change: mask-image;
+  }
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 10;
+  color: #fff;
+  font-size: 20px;
+  font-family: 'Canter', sans-serif;
+}
+
+/* Ajustes específicos para mejorar la legibilidad con Canter */
+.content .top,
+.content .bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+
+.content .center {
+  width: 100%;
+  max-width: clamp(300px, 80vw, 1000px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  letter-spacing: 2px;
+}
+
+.content .center .title-center {
+  text-align: center;
+  font-size: clamp(80px, 4vw, 120px);
+}
+
+.content .center .title-bottom {
+  text-align: right;
+  font-size: clamp(30px, 2vw, 50px);
+}
+
+.last-section {
+  width: 100%;
+  height: 100svh;
+  background-color: #1b1b1b;
+  color: #f3eeee;
+  font-size: clamp(30px, 8vw, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* */
+
+.slogan-overlay {
+  position: relative;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6vh 4vw;
+}
+
+.slogan-overlay .slogan-line {
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-size: clamp(23px, 2vw, 120px);
+  color: #ffffffb2;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  mix-blend-mode: normal;
+}
+
+.slogan-overlay .char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+@media (max-width: 640px) {
+  .slogan-overlay .slogan-line {
+    letter-spacing: 0.12em;
+  }
+}
+
+.slogan-line {
+  white-space: pre;
+}
+
+.biorhyme-custom {
+  font-family: "BioRhyme", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+:root {
+  --color-bg1: rgb(45, 0, 63);
+  /* Dark Purple */
+  --color-bg2: rgb(0, 21, 41);
+  /* Dark Blue */
+  --color1: 0, 183, 193;
+  /* Dark Cyan */
+  --color2: 204, 0, 102;
+  /* Dark Pink */
+  --color3: 0, 128, 0;
+  /* Dark Green */
+  --color4: 139, 0, 0;
+  /* Dark Red */
+  --color5: 255, 69, 0;
+  /* Dark Orange */
+  --color-interactive: 25, 25, 112;
+  /* Dark Indigo */
+  --circle-size: 80%;
+  --blending: hard-light;
+}
+
+@keyframes moveInCircle {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(180deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moveVertical {
+  0% {
+    transform: translateY(-50%);
+  }
+
+  50% {
+    transform: translateY(30%);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes moveHorizontal {
+  0% {
+    transform: translateX(-50%) translateY(-10%);
+  }
+
+  50% {
+    transform: translateX(50%) translateY(10%);
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(-10%);
+  }
+}
+
+.gradient-bg {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(40deg, var(--color-bg1), var(--color-bg2));
+  top: 0;
+  left: 0;
+}
+
+.gradients-container {
+  filter: url(#goo) blur(40px);
+  width: 100%;
+  height: 100%;
+}
+
+.g1,
+.g2,
+.g3,
+.g4,
+.g5 {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: var(--blending);
+  opacity: 1;
+}
+
+.g1 {
+  background: radial-gradient(circle at center, rgba(var(--color1), 0.8) 0, rgba(var(--color1), 0) 50%);
+  width: var(--circle-size);
+  height: var(--circle-size);
+  top: calc(50% - var(--circle-size) / 2);
+  left: calc(50% - var(--circle-size) / 2);
+  animation: moveVertical 10s ease infinite;
+  /* Speed up */
+}
+
+.g2 {
+  background: radial-gradient(circle at center, rgba(var(--color2), 0.8) 0, rgba(var(--color2), 0) 50%);
+  width: var(--circle-size);
+  height: var(--circle-size);
+  top: calc(50% - var(--circle-size) / 2);
+  left: calc(50% - var(--circle-size) / 2);
+  animation: moveInCircle 8s reverse infinite;
+  /* Speed up */
+}
+
+.g3 {
+  background: radial-gradient(circle at center, rgba(var(--color3), 0.8) 0, rgba(var(--color3), 0) 50%);
+  width: var(--circle-size);
+  height: var(--circle-size);
+  top: calc(50% - var(--circle-size) / 2 + 200px);
+  left: calc(50% - var(--circle-size) / 2 - 500px);
+  animation: moveInCircle 10s linear infinite;
+  /* Speed up */
+}
+
+.g4 {
+  background: radial-gradient(circle at center, rgba(var(--color4), 0.8) 0, rgba(var(--color4), 0) 50%);
+  width: var(--circle-size);
+  height: var(--circle-size);
+  top: calc(50% - var(--circle-size) / 2);
+  left: calc(50% - var(--circle-size) / 2);
+  animation: moveHorizontal 7s ease infinite;
+  /* Speed up */
+}
+
+.g5 {
+  background: radial-gradient(circle at center, rgba(var(--color5), 0.8) 0, rgba(var(--color5), 0) 50%);
+  width: calc(var(--circle-size) * 2);
+  height: calc(var(--circle-size) * 2);
+  top: calc(50% - var(--circle-size));
+  left: calc(50% - var(--circle-size));
+  animation: moveInCircle 5s ease infinite;
+  /* Speed up */
+}
+
+.interactive {
+  position: absolute;
+  background: radial-gradient(circle at center, rgba(var(--color-interactive), 0.8) 0, rgba(var(--color-interactive), 0) 50%);
+  width: 100%;
+  height: 100%;
+  top: -50%;
+  left: -50%;
+  opacity: 0.7;
+}
+
+.text-container {
+  font-family: 'Canter', sans-serif;
+  z-index: 100;
+  width: 100vw;
+  height: 105vh;
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px; /* Aumenté el tamaño para que se vea mejor con Canter */
+  color: rgb(207, 205, 205);
+  opacity: 0.6;
+  user-select: none;
+  text-shadow: 1px 1px rgba(0, 0, 0, 0.1);
+  letter-spacing: 3px; /* Agregado para mejor legibilidad con Canter */
+}
+
+.logo {
+  position: absolute;  /* Cambiado de fixed a absolute */
+  top: 22%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 182px;
+  z-index: 1000;
+}
+
+.slogan {
+  position: relative;  /* Añadido para establecer un contexto de posicionamiento */
+  width: 100%;
+  height: 100vh;      /* Asegura que la sección ocupe toda la altura de la ventana */
+  overflow: hidden;    /* Evita que el logo se salga de la sección */
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.whatsapp {
+    position: absolute;
+    bottom: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.whatsapp-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+.whatsapp-btn img {
+    width: 32px;
+    height: 32px;
+}
+
